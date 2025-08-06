@@ -1,0 +1,334 @@
+{
+  "name": "Email atumation",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "{{$node['get email'].json['Status']}}",
+              "operation": "notEqual",
+              "value2": "Done"
+            }
+          ]
+        }
+      },
+      "name": "Filter Only New Leads1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        220,
+        240
+      ],
+      "id": "dabeea8d-c349-4b43-ad02-ce3e7139dc46"
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "name": "Split In Batches1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 1,
+      "position": [
+        480,
+        255
+      ],
+      "id": "f824f4ee-c7a8-4373-80ed-c82e667f64eb"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "subject": "Help with Editing Your Motivational Videos 🎬",
+        "message": "Hi,\n\nI’ve been watching your motivational videos lately — they’re powerful and impactful. Thank you for sharing such valuable content!\n\nMy name is Izhar, and I’m a video editor with experience in storytelling, pacing, and visuals that keep audiences engaged. If you're looking for a reliable editor to collaborate with, I’d love to help.\n\nHere's my portfolio if you're curious:  \n👉 https://izhar345.netlify.app\n\nLet me know if you'd like to connect or test out a short project together.\n\nWarm regards,  \nIzhar Ullah  \nVideo Editor  \n",
+        "toList": [
+          "={{ $json.Emails }}"
+        ],
+        "additionalFields": {}
+      },
+      "name": "Send Email1",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [
+        860,
+        180
+      ],
+      "id": "fada4d92-c551-4d65-b126-fc01b1570488",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "OAD1YYCef9kBeXyj",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "sheetId": "1lZ9DbG2hYNzTmP62ntRx8MiIYyfnDAVwx39Ya-Z7qT0",
+        "range": "A:C",
+        "options": {}
+      },
+      "name": "get email",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 1,
+      "position": [
+        40,
+        240
+      ],
+      "id": "d1837439-39bc-479f-bc05-9244a59f419e",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tikFolG3KTHBDS9l",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1lZ9DbG2hYNzTmP62ntRx8MiIYyfnDAVwx39Ya-Z7qT0",
+          "mode": "list",
+          "cachedResultName": "motivtional",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lZ9DbG2hYNzTmP62ntRx8MiIYyfnDAVwx39Ya-Z7qT0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1lZ9DbG2hYNzTmP62ntRx8MiIYyfnDAVwx39Ya-Z7qT0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Emails": "={{ $('get email').item.json.Emails }}",
+            "Status": "Done"
+          },
+          "matchingColumns": [
+            "Emails"
+          ],
+          "schema": [
+            {
+              "id": "Emails",
+              "displayName": "Emails",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1260,
+        260
+      ],
+      "id": "6ff8aea7-d963-478b-b85f-8fe8d52a47da",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tikFolG3KTHBDS9l",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2ce25f48-8215-4db2-9453-7309e81f2bc8",
+              "leftValue": "={{ $json.labelIds[0] }}",
+              "rightValue": "SENT",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        180
+      ],
+      "id": "a4a412c0-602a-47e0-b3da-eabb05933ba9",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -180,
+        240
+      ],
+      "id": "b4286b22-f511-48e4-a4b5-bef791c089c6",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "content": "----\n## 📧 Email Automation\n## **BY:**\n[https://izhar345.netlify.app/](https://izhar345.netlify.app/)\n----",
+        "height": 140,
+        "width": 1480,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        -20
+      ],
+      "typeVersion": 1,
+      "id": "c59a555e-e95d-4c27-b393-50cffad8d421",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "amount": 20
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        180
+      ],
+      "id": "ec8a57a5-162f-475e-a563-f90f4f6d127d",
+      "name": "Wait",
+      "webhookId": "75ffab26-1d08-4e54-850a-03e73092cd9b"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Filter Only New Leads1": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Split In Batches1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get email": {
+      "main": [
+        [
+          {
+            "node": "Filter Only New Leads1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "get email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Send Email1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7ab8d6d4-279e-4105-9727-3384a9130c96",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0e7b0d9b510886ccdf7dba0bcbaec74cde06a2b386a3e1f7083ac258622e1e8e"
+  },
+  "id": "JogXJueRr1QHBD1i",
+  "tags": []
+}
